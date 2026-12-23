@@ -1,6 +1,7 @@
 mod members;
 
-pub use crate::error::MissingError;
+use crate::error::MissingError;
+use mysql::*;
+use mysql::prelude::*;
 
-pub use mysql::*;
-pub use mysql::prelude::*;
+pub use members::Member;
