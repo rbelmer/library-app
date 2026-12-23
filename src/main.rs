@@ -1,6 +1,17 @@
-mod data;
-mod error;
+use library_app::{data::Loan, env};
 
-fn main() {
-    println!("Hello, world!");
+type Result<T> =  std::result::Result<T,Box<dyn std::error::Error>>;
+
+
+fn connect() -> Result<mysql::PooledConn> {
+    let opts = env::from_file(env::DEFAULT_ENVIRONNEMENT,".env")?;
+    let pool = mysql::Pool::new(opts)?;
+    let conn = pool.get_conn()?;
+    return Ok(conn);
+}
+
+fn main() -> Result<()> {
+    let mut conn = connect()?;
+    Loan::new(1, 1, None).register(&mut conn)?;
+    return Ok(());
 }
