@@ -1,4 +1,5 @@
 mod members;
+mod books;
 
 use crate::error::MissingError;
 use mysql::*;
