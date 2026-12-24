@@ -1,4 +1,4 @@
-use library_app::{data::Loan, env};
+use library_app::{data::Member, env};
 
 type Result<T> =  std::result::Result<T,Box<dyn std::error::Error>>;
 
@@ -12,6 +12,8 @@ fn connect() -> Result<mysql::PooledConn> {
 
 fn main() -> Result<()> {
     let mut conn = connect()?;
-    Loan::new(1, 1, None).register(&mut conn)?;
+    let m = Member::from_id(5, &mut conn)?;
+    println!("{:#?}",m);
+    // Loan::new(1, 1, None).register(&mut conn)?;
     return Ok(());
 }

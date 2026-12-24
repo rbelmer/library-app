@@ -2,10 +2,12 @@ CREATE DATABASE IF NOT EXISTS libraryBorrow;
 
 use libraryBorrow;
 
+drop table Returns;
 drop table Loans;
 drop table Books;
 drop table Authors;
 drop table Fines;
+drop table PayedFines;
 drop table Members;
 
 create table Members (
@@ -19,6 +21,13 @@ create table Fines (
     memberId integer not null,
     foreign key (memberId) REFERENCES Members(id),
     amount float not null
+);
+
+create table PayedFines (
+    id integer primary key unique auto_increment,
+    fineId integer not null,
+    date date default (DATE_FORMAT(NOW(), '%Y-%m-%d')),
+    foreign key (fineId) references Fines(id)
 );
 
 create table Authors (
@@ -43,4 +52,11 @@ create table Loans (
     memberId integer not null,
     foreign key (bookId) references Books(id),
     foreign key (memberId) references Members(id)
+);
+
+create table Returns (
+    id integer primary key unique auto_increment,
+    loanId integer not null unique,
+    date date default (DATE_FORMAT(NOW(), '%Y-%m-%d')),
+    foreign key (loanId) references Loans(id)
 );
