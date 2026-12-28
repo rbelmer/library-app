@@ -17,3 +17,4 @@ fn main() -> Result<()> {
     // Loan::new(1, 1, None).register(&mut conn)?;
     return Ok(());
 }
+
