@@ -3,10 +3,10 @@ import leafLogo from "./assets/logo.svg";
 import "./Tab.css";
 
 const TABS = [
-    { id: "accueil", label: "Accueil" },
-    { id: "livres", label: "Mes livres" },
-    { id: "emprunts", label: "Emprunts" },
-    { id: "parametres", label: "Paramètres" },
+    { id: "Members", label: "Members" },
+    { id: "Books", label: "Books" },
+    { id: "Authors", label: "Authors" },
+    { id: "Settings", label: "Settings" },
 ];
 
 function Tab() {
@@ -38,7 +38,7 @@ function Tab() {
 
             <main className="content">
                 <h1>{activeTab.label}</h1>
-                {/* Affichez ici le contenu selon activeId */}
+                {}
             </main>
         </div>
     );
