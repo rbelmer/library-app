@@ -1,17 +1,16 @@
-import { useState } from "react";
+import { Children, isValidElement, useState, type ReactNode } from "react";
 import leafLogo from "./assets/logo.svg";
 import "./Tab.css";
 
-const TABS = [
-    { id: "Members", label: "Members" },
-    { id: "Books", label: "Books" },
-    { id: "Authors", label: "Authors" },
-    { id: "Settings", label: "Settings" },
-];
+type PanelProps = { id: string; className?: string; children?: ReactNode };
 
-function Tab() {
-    const [activeId, setActiveId] = useState(TABS[0].id);
-    const activeTab = TABS.find((tab) => tab.id === activeId) ?? TABS[0];
+function Tabs({ children }: { children: ReactNode }) {
+    const panels = Children.toArray(children).filter(
+        (child) => isValidElement<PanelProps>(child) && Boolean(child.props.id)
+    ) as React.ReactElement<PanelProps>[];
+
+    const [activeId, setActiveId] = useState(panels[0]?.props.id);
+    const activePanel = panels.find((p) => p.props.id === activeId) ?? panels[0];
 
     return (
         <div className="layout">
@@ -22,26 +21,23 @@ function Tab() {
                 </div>
 
                 <nav className="tabs">
-                    {TABS.map((tab) => (
+                    {panels.map(({ props }) => (
                         <button
-                            key={tab.id}
+                            key={props.id}
                             type="button"
-                            className={tab.id === activeId ? "tab tab--active" : "tab"}
-                            aria-current={tab.id === activeId ? "page" : undefined}
-                            onClick={() => setActiveId(tab.id)}
+                            className={props.id === activePanel?.props.id ? "tab tab--active" : "tab"}
+                            aria-current={props.id === activePanel?.props.id ? "page" : undefined}
+                            onClick={() => setActiveId(props.id)}
                         >
-                            {tab.label}
+                            {props.id}
                         </button>
                     ))}
                 </nav>
             </aside>
 
-            <main className="content">
-                <h1>{activeTab.label}</h1>
-                {}
-            </main>
+            <main className="content">{activePanel}</main>
         </div>
     );
 }
 
-export default Tab;
+export default Tabs;
