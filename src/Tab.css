@@ -1,0 +1,116 @@
+:root {
+    --bg-dim: #232a2e;
+    --bg0: #2d353b;
+    --bg1: #343f44;
+    --fg: #d3c6aa;
+    --grey: #9da9a0;
+    --green: #a7c080;
+    --radius: 12px;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+}
+
+.layout {
+    display: flex;
+    height: 100vh;
+    font-family: system-ui, sans-serif;
+    background: var(--bg0);
+    color: var(--fg);
+}
+
+/* Zone sombre : pas de marge à droite pour que l'onglet touche la page */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 220px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: 16px 0 16px 12px;
+    background: var(--bg-dim);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo_img {
+    width: 32px;
+    height: 32px;
+}
+
+.logo_text {
+    margin: 0;
+    font-weight: 600;
+    color: var(--green);
+}
+
+.tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tab {
+    position: relative;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: var(--radius) 0 0 var(--radius);
+    background: transparent;
+    color: var(--grey);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tab:hover {
+    background: var(--bg1);
+    color: var(--fg);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -4px;
+}
+
+/* Onglet actif : même couleur que la page */
+.tab--active,
+.tab--active:hover {
+    background: var(--bg0);
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* Coins inversés au-dessus et en dessous de l'onglet actif */
+.tab--active::before,
+.tab--active::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: var(--radius);
+    height: var(--radius);
+    pointer-events: none;
+}
+
+.tab--active::before {
+    bottom: 100%;
+    background: radial-gradient(circle at top left, transparent var(--radius), var(--bg0) 0);
+}
+
+.tab--active::after {
+    top: 100%;
+    background: radial-gradient(circle at bottom left, transparent var(--radius), var(--bg0) 0);
+}
+
+/* Zone plus claire : la page */
+.content {
+    flex: 1;
+    overflow: auto;
+    padding: 24px 32px;
+    background: var(--bg0);
+}
